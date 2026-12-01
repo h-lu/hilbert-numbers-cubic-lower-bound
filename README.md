@@ -8,19 +8,19 @@ This paper concerns the **Hilbert numbers** of **real planar polynomial vector f
 
 ## Main result
 
-For every integer \(D\ge 19\), there is a real planar polynomial vector field of **exact total degree \(D\)** with rational coefficients and at least
+For every integer $D\ge 19$, there is a real planar polynomial vector field of **exact total degree $D$** with rational coefficients and at least
 
-\[
+$$
 2\left\lfloor\frac{D+1}{20}\right\rfloor^3
-\]
+$$
 
-distinct hyperbolic limit cycles in one nest about the origin. In particular the Hilbert-number lower bound has cubic growth, asymptotic to \(D^3/4000\). This is a lower bound, not a claim that it is optimal or that it is numerically larger than previous bounds at every fixed degree.
+distinct hyperbolic limit cycles in one nest about the origin. In particular the Hilbert-number lower bound has cubic growth, asymptotic to $D^3/4000$. This is a lower bound, not a claim that it is optimal or that it is numerically larger than previous bounds at every fixed degree.
 
-The proof finds \(n\) input windows with different dominant conjugate root pairs, at least \(2n\) simple zeros per window by a phase calculation, and \(n\) radial Chebyshev branches that traverse all the windows. Here \(n=\lfloor(D+1)/20\rfloor\). The Chebyshev polynomial is substituted into an affine parameter of the pencil, not into the full planar vector field, keeping the degree cost additive.
+The proof finds $n$ input windows with different dominant conjugate root pairs, at least $2n$ simple zeros per window by a phase calculation, and $n$ radial Chebyshev branches that traverse all the windows. Here $n=\lfloor(D+1)/20\rfloor$. The Chebyshev polynomial is substituted into an affine parameter of the pencil, not into the full planar vector field, keeping the degree cost additive.
 
 ## Degree-59 example
 
-The paper gives **at least 69** nested hyperbolic limit cycles in degree 59. Its two checks cover 24 pencil inputs on three radial branches (72 sampled energies), giving 63 sign brackets inside the windows and six across the gaps. The fixed values are \(\tau=10^{-8}\), \(\eta=10^{-32}\), and \(\delta=10^{-800}\). The common bias \(\nu\) and sufficiently small positive perturbation \(\varepsilon\) are chosen by existence. The code certifies signs of the first-order return terms, not numerical integrations of 69 trajectories. See Proposition 4 of the paper.
+The paper gives **at least 69** nested hyperbolic limit cycles in degree 59. Its two checks cover 24 pencil inputs on three radial branches (72 sampled energies), giving 63 sign brackets inside the windows and six across the gaps. The fixed values are $\tau=10^{-8}$, $\eta=10^{-32}$, and $\delta=10^{-800}$. The common bias $\nu$ and sufficiently small positive perturbation $\varepsilon$ are chosen by existence. The code certifies signs of the first-order return terms, not numerical integrations of 69 trajectories. See Proposition 4 of the paper.
 
 ## Reproduce the checks and figure
 
