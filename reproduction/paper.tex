@@ -1,0 +1,422 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=159mm,top=24mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tikz}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\hypersetup{pdftitle={A cubic lower bound for Hilbert numbers via nested limit cycles},
+  pdfauthor={Haibo Lu, Mingkang Ni, Limeng Wu},pdfsubject={Hyperbolic limit cycles in one period annulus}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\raggedbottom
+
+\title[A cubic lower bound for Hilbert numbers]{A cubic lower bound for Hilbert numbers\\
+via nested limit cycles}
+\author{Haibo Lu}
+\address{Shanghai Institute of Technology, Shanghai, China}
+\email{luhaibo1985@gmail.com}
+\author{Mingkang Ni}
+\address{School of Mathematical Sciences, East China Normal University, Shanghai, China}
+\email{xiaovikod@163.com}
+\author{Limeng Wu}
+\address{School of Mathematics and Information Technology, Hebei Normal University of Science and Technology, Qinhuangdao, China}
+\email{wulmmath2010@163.com}
+\date{2 December 2026}
+\subjclass[2020]{34C07, 34C05, 37C27}
+\keywords{Hilbert numbers, nested limit cycles, planar polynomial vector fields, period annulus, first return map}
+
+\begin{document}
+\begin{abstract}
+For every integer \(D\ge19\) we construct a real planar polynomial vector
+field of total degree exactly \(D\) with at least
+\(2\lfloor(D+1)/20\rfloor^3\) nested hyperbolic limit cycles surrounding
+the origin. All arise from one period annulus of a harmonic oscillator
+with a positive polynomial angular speed. As a regularizing parameter tends
+to zero, the normalized first variation on the selected circles converges to a residue sum
+over the enclosed roots of a polynomial pencil. On successive input intervals a
+different conjugate pair controls the sum. As the upper root sweeps a
+fixed angle, the sum acquires a number of simple zeros proportional to
+\(D\). A radial Chebyshev polynomial repeats these zeros on disjoint energy
+intervals.
+\end{abstract}
+\maketitle
+
+\section{The lower bound}
+
+For a real planar polynomial vector field \(X=(X_1,X_2)\), write
+\(\deg X=\max(\deg X_1,\deg X_2)\), using total degree. Let \(\HH(D)\)
+denote the supremum of the number of isolated periodic orbits among such
+fields of degree at most \(D\). We ask how many can lie in a single nest,
+so that their bounded complementary components are ordered by inclusion.
+
+\begin{theorem}\label{th:main}
+For every integer \(D\ge19\), let \(n=\lfloor(D+1)/20\rfloor\).
+There exists a real polynomial vector field of degree exactly \(D\)
+with at least \(2n^3\) distinct hyperbolic limit cycles in a single nest
+around the origin. They bifurcate simultaneously from one regular period
+annulus. The field may be chosen with rational coefficients.
+\end{theorem}
+
+In particular \(\HH(D)\ge2\lfloor(D+1)/20\rfloor^3\), whose right-hand
+side is asymptotic to \(D^3/4000\).
+
+\medskip\noindent\textbf{Proof roadmap.}
+We first choose a pencil \(A(z)-tB(z)\) with \(n\) separated root scales.
+On each of \(n\) disjoint \(t\)-windows a different conjugate pair
+dominates the enclosed-root sum. Raising the shifted roots to
+degree \(d=D+1-8n\) makes the contribution of this pair change sign
+at least \(2n\) times, at simple zeros (Section~\ref{sec:root-osc}).
+
+Next we set \(t=F(x^2+y^2)\). Each of the \(n\) monotone branches of the
+radial Chebyshev polynomial \(F\) covers all the windows, giving
+\(n\cdot 2n\cdot n=2n^3\) zeros on one section. This is a substitution
+into an affine parameter, not into the whole field: the degree cost
+of the product \(F(x^2+y^2)B(z)\) is \(2\deg F+\deg B\), not their
+product (Section~\ref{sec:field}).
+
+For a fixed \(D\), we choose the root-scale separation first, then the
+width of the energy band, then the positive regularization, and finally
+the perturbation size. At each step only finitely many compact
+brackets must be controlled, so one choice works for all of them.
+The first-return expansion turns their simple zeros into distinct
+hyperbolic cycles in the same field; its exact degree is checked
+separately in Section~\ref{sec:field}.
+
+Otrokov \cite[p.~127 and Theorem~4]{Otr} obtained
+\((D^2+5D-26)/2\) nested cycles near a simple focus for odd \(D\ge7\).
+Ilyashenko \cite[Corollary~2]{Ily69} constructed \((D+2)(D-1)/2\) cycles
+near prescribed regular ovals of a generic degree-\((D+1)\) Hamiltonian
+with a real center. All the ovals may be taken in one period annulus
+\cite[Corollary~7.1]{Ily02}. Li, Li, Llibre and Zhang \cite[p.~444]{LLLZ}
+also obtained simultaneous bifurcations from prescribed ovals of an
+explicit Hamiltonian. For a variable-speed harmonic oscillator,
+De Maesschalck and Torregrosa \cite[Theorem~1 and \S6]{DMT} used signs
+of a Melnikov integral on regular circles to obtain \((D-1)^2/2\)
+isolated cycles in one nest about a unique singular point for odd \(D\ge3\).
+
+Liu, Qin and Sun \cite[Theorem~1.1]{LQS} give an unrestricted lower bound
+of more than \((D/343)^{\beta_*}\) hyperbolic cycles for \(D\ge343\),
+where \(\beta_*=2\log 367/\log(101+\sqrt{10593})>2.221004\).
+In their construction the selected orbits lie in a thin tube about one
+Jordan saddle polycycle and each follows it once
+\cite[Propositions~6.3 and 7.2(3), \S7.3]{LQS}. They all enclose a point
+inside the polycycle and outside the tube, so disjointness implies nesting.
+Theorem~\ref{th:main} gives cubic growth from regular circles.
+For the unrestricted count, gluing gives a lower bound of order \(D^2\log D\)
+\cite[Theorem~2.1]{IS}, and constructions on a grid of centers
+\cite[Theorem~1.1 and Corollary~1.2]{QS} and by mechanical replication
+\cite[Theorem~1.1]{Lu} give lower bounds of order \(D^2(\log D)^2\).
+
+\section{Oscillations of the enclosed roots}\label{sec:root-osc}
+
+Write \(z=x+\ii y\), \(H=|z|^2\), and let \(\Gamma_h\) be the positively
+oriented circle \(H=h>0\). If a polynomial \(P(z,t)\) has no zero on
+\(\Gamma_h\) for a fixed real \(t\), the residue theorem gives
+\begin{equation}\label{eq:trace}
+ I(t,h)=\frac1{2\pi}\Im\oint_{\Gamma_h}
+ U(z)\frac{P_z(z,t)}{P(z,t)}\dd z
+ =\Re\sum_{\substack{P(\zeta,t)=0\\|\zeta|<\sqrt h}} U(\zeta).
+\end{equation}
+Here \(U\) is a polynomial and roots are counted with multiplicity.
+The sign follows from \(\Im(\ii a)=\Re a\). P\'erez-Gonz\'alez and
+Torregrosa \cite[eqs.~(4)--(6) and Theorem~1]{PGT} studied rational
+circle integrals for an oscillator whose speed is a product of squared
+distances to fixed points. Their first-order integral is piecewise
+rational in the squared radius. In \eqref{eq:trace} the positions
+of the poles depend on \(t\).
+
+Write \(D+1=20n+e\), \(0\le e\le19\), and put \(d=12n+e\).
+For \(0<\tau<1\) set \(r_k=\tau^{n+1-k}\) for \(1\le k\le n\).
+With \(w=z-1\), take
+\begin{equation}\label{eq:pencil}
+\begin{aligned}
+ A(z)&=\prod_{k=1}^n(w^2-10r_kw+4r_k^2),&
+ B(z)&=\prod_{k=1}^n(w^2-r_kw+r_k^2),\\
+ P(z,t)&=A(z)-tB(z),& U(z)&=w^d .
+\end{aligned}
+\end{equation}
+The constant terms of the two quadratic factors have ratio four,
+while their leading coefficients agree. Thus each scale sees a different
+multiple of the same input.
+On the windows below \(P(1,t)=(4^n-t)\prod r_k^2\ne0\).
+In the augmented fiber \((z-1)P(z,t)=0\), assign weight \(1\) to the
+enclosed pencil roots and the opposite total weight to \(1\).
+Since \(U(1)=0\), the real part of \(U\) evaluated on this zero-cycle
+is \(I(t,h)\) \cite[\S2]{GM}.
+
+\begin{lemma}\label{lem:roots}
+For \(t=4^{n-j}s\), \(1\le j\le n\), \(6\le s\le9\), the unit disk
+contains two conjugate roots of \(P\) at scale \(r_j\), and, if \(j>1\),
+one real root at scale \(r_{j-1}\). These exhaust its enclosed roots for
+all sufficiently small \(\tau>0\), uniformly over the stated inputs.
+\end{lemma}
+
+\begin{proof}
+At scale \(k\) put \(z=1+r_ku\), \(a(u)=u^2-10u+4\), \(b(u)=u^2-u+1\).
+Divide \(P(1+r_ku,t)\) by \(r_k^{2k}\prod_{\ell>k}r_\ell^2\).
+The normalized polynomial extends polynomially in \((u,s,\tau)\) to
+\(\tau=0\), where its value is
+\[
+ 4^{n-k}u^{2(k-1)}[a(u)-\lambda b(u)],\qquad \lambda=4^{k-j}s .
+\]
+Indeed, a factor of \(A\) with \(\ell<k\) becomes
+\(u^2-10\tau^{k-\ell}u+4\tau^{2(k-\ell)}\), and one with \(\ell>k\)
+becomes \(a(\tau^{\ell-k}u)\). The same division applies to \(B\).
+The two nonzero limiting roots solve
+\begin{equation}\label{eq:quadratic}
+ (\lambda-1)u^2+(10-\lambda)u+\lambda-4=0 .
+\end{equation}
+Their discriminant is \(84-3\lambda^2\), their sum is
+\((\lambda-10)/(\lambda-1)\), and their product is
+\((\lambda-4)/(\lambda-1)\). Consequently their locations are as follows.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Scale & Range of \(\lambda\) & Limiting roots in the \(u\)-plane\\
+\midrule
+\(k\le j-2\) & \(0<\lambda\le9/16\) & two positive real roots\\
+\(k=j-1\) & \(3/2\le\lambda\le9/4\) & real roots of opposite signs\\
+\(k=j\) & \(6\le\lambda\le9\) & conjugates with negative real part\\
+\(k\ge j+1\) & \(\lambda\ge24\) & conjugates with positive real part\\
+\bottomrule
+\end{tabular}
+\end{center}
+Fix \(D\). On the full compact interval \(6\le s\le9\) each pair is
+simple and separated, both moduli are bounded away from zero, and so
+are both absolute real parts. Take these bounds over all \(j,k\).
+The analytic implicit function theorem on a finite cover of the interval
+continues both roots with their \(s\)-derivatives. Label real roots by
+order and conjugates by the sign of the imaginary part. Uniqueness then
+identifies the local branches on overlaps. There are constants
+\(m,M,b_0>0\) such that the continued roots satisfy
+\(m<|u|<M,\ |\Re u|>b_0\) for all \(s,j,k\) and all sufficiently small
+\(\tau\). Their convergence at \(\tau=0\) holds in \(C^1[6,9]\).
+
+Take \(\tau M<m\) and \(\tau M^2<2b_0\) within that common range.
+The annuli \(m r_k<|z-1|<M r_k\) are disjoint. They account for all
+\(2n\) roots since the leading coefficient is \(1-t\ne0\). Finally,
+\(|1+r_ku|^2-1=r_k(2\Re u+r_k|u|^2)\) has the sign of \(\Re u\).
+The last column gives the assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:zeros}
+For one sufficiently small \(\tau>0\), \(I(t,1)\) has at least \(2n\)
+simple zeros in the interior of each interval \(4^{n-j}[6,9]\).
+\end{lemma}
+
+\begin{proof}
+Let \(u_+(s)\) be the upper root of \eqref{eq:quadratic} at \(\lambda=s\)
+and \(\theta(s)=\arg u_+(s)\in(\pi/2,\pi)\).
+By Lemma~\ref{lem:roots} the normalized sum tends in \(C^1[6,9]\) to
+\begin{equation}\label{eq:phase}
+ r_j^{-d} I(4^{n-j}s,1)\ \longrightarrow\
+ 2\left(\frac{s-4}{s-1}\right)^{d/2}\cos(d\theta(s)),\qquad
+ \cos\theta(s)=\frac{s-10}{2\sqrt{(s-1)(s-4)}} .
+\end{equation}
+In fact the pair contributes the real sum of its two continued
+\(d\)-th powers. The smaller real branch, when present, contributes
+\(\tau^d\) times a bounded \(C^1\) function.
+The derivative of \(\cos\theta\) is
+\((15s-42)/(4[(s-1)(s-4)]^{3/2})>0\). Since \(|(\arccos)'|\ge1\),
+\[
+ \theta(6)-\theta(9)\ \ge\ \cos\theta(9)-\cos\theta(6)
+     =\frac{7}{4\sqrt{10}}>\frac{11}{21}>\frac{\pi}{6}.
+\]
+Write \((a,b)\) for the open range of \(d\theta/\pi\). Since \(d\ge12n\),
+\(b-a>2n\). The first half-integer strictly above \(a\) is at most
+\(a+1\), so the next \(2n-1\) also lie strictly below \(b\).
+Each of these \(2n\) crossings gives a simple zero
+because the amplitude is positive and \(\theta'\ne0\).
+Around these zeros choose disjoint compact intervals with opposite endpoint
+signs and derivative bounded away from zero. The \(C^1\) convergence
+preserves both properties for one small \(\tau>0\) in all groups.
+Figure~\ref{fig:phase} illustrates the limiting crossings for \(d=24\).
+\end{proof}
+
+\begin{figure}[htbp]
+ \centering
+ \input{phase-figure}
+ \caption{The limiting upper root \(u_+(s)\) for \(6\le s\le9\) (left).
+ The dashed rays have arguments \((k+\tfrac12)\pi/24\), \(13\le k\le16\).
+ Their four crossings give the marked zeros on the right, where the
+ limiting pair contribution is divided by \(2|u_+(s)|^{24}\).}
+ \label{fig:phase}
+\end{figure}
+
+\section{From residues to limit cycles}\label{sec:field}
+
+Fix \(\tau\) as in the lemmas. Over the union of the \(n\) closed input
+windows all pencil roots have a positive minimum gap
+\(\gamma=\min\bigl|\,|\zeta|^2-1\,\bigr|\) by compactness and
+Lemma~\ref{lem:roots}. Choose \(0<\eta<\min(1/2,\gamma/2)\). For
+\(|h-1|\le\eta\) the circles \(\Gamma_h\) and \(\Gamma_1\) enclose
+exactly the same roots at each such input. Let \(L=5,\ R=10\cdot4^{n-1}\)
+and set
+\begin{equation}\label{eq:fold}
+ F(h)=\frac{R+L}{2}+\frac{R-L}{2}T_n\!\left(\frac{h-1}{\eta}\right),
+ \qquad T_n(\cos v)=\cos(nv).
+\end{equation}
+The windows \(4^{n-j}[6,9]\) are disjoint and interior to \((L,R)\).
+On each of its \(n\) open monotonicity intervals in the band, \(F\) maps
+diffeomorphically onto \((L,R)\). Thus \(I(F(h),h)=I(F(h),1)\)
+has a simple interior zero on each of \(2n^3\) disjoint compact energy
+intervals obtained from Lemma~\ref{lem:zeros}. Indeed the factor \(r_j^d\)
+in recovering \(I\) from the normalized sum is positive and constant in
+that group, and \(F'\) is nonzero on every lift.
+
+\subsection*{The polynomial field}
+Set \(\widehat P=P(z,F(H))\) and \(V=P_z(z,F(H))\), taking the partial
+derivative of the pencil before the substitution. Put
+\(S=|\widehat P|^2+\delta^2\), where \(\delta>0\). A real bias \(\nu\)
+will be useful for the finite example. Define \(X=(-G,E)\) by
+\begin{equation}\label{eq:field}
+ E\dd x+G\dd y
+   = S\dd H-\varepsilon\bigl[\Im(UV\overline{\widehat P}\dd z)
+                           +\nu S(x\dd y-y\dd x)\bigr].
+\end{equation}
+The convention \(\Im(C\dd z)=\Im(C)\dd x+\Re(C)\dd y\) makes both
+components real polynomials. At \(\varepsilon=0\), the field
+\(2S(-y,x)\) has the entire punctured plane as a regular period annulus.
+
+If \(c\ne0\) is the coefficient of \(h^n\) in \(F(h)\), the leading
+homogeneous parts of \(\widehat P,V,S\) are respectively
+\(-cH^nz^{2n},-2ncH^nz^{2n-1},c^2H^{4n}\). Thus the highest part of
+\(UV\overline{\widehat P}\) is \(2nc^2H^{4n}z^{d-1}\). On \(y=0\) the
+\(\dd y\)-coefficient in \eqref{eq:field} has leading term
+\(-2n\varepsilon c^2 x^{d+8n-1}\). The terms containing \(S\dd H\)
+and the bias have degrees at most \(8n+1\). For \(\varepsilon\ne0\)
+this gives \(\deg X=d+8n-1=D\), including the positive multiplier \(S\).
+
+\subsection*{The first return}
+Define the normalized circle integral
+\[
+ M_\delta(h)=\frac1{2\pi}\oint_{\Gamma_h}
+                 \frac{\Im(UV\overline{\widehat P}\dd z)}{|\widehat P|^2+\delta^2}.
+\]
+On the unperturbed circle \(\Gamma_h\), \(H\) is constant, so \(t=F(h)\)
+is a fixed input for the whole contour integral. At \(\delta=0\) this
+gives \(M_0(h)=I(F(h),h)\) on the selected intervals. There \(|\widehat P|\)
+has a positive minimum over the compact union of circular collars.
+With \(z=\sqrt h\,e^{\ii\varphi}\), the regularizing factor
+\(|\widehat P|^2/S\) tends to \(1\) in \(C^1\) in \(h\),
+uniformly in \(\varphi\), including the dependence on \(F(h)\).
+One \(\delta>0\) therefore preserves all the simple zeros in their
+respective intervals. On the full band \(S\ge\delta^2\).
+
+For the perturbed trajectory \(h\) evolves. Put \(C=UV\overline{\widehat P}/S\),
+\(p=\Im(zC)/(2h)\) and \(q=\Re(zC)+\nu h\), all evaluated at the
+current point. The equations of \eqref{eq:field} in polar coordinates are
+\begin{equation}\label{eq:polar}
+ \dot h=2\varepsilon S q,\qquad
+ \dot\varphi=2S(1-\varepsilon p),\qquad
+ \frac{dh}{d\varphi}=\frac{\varepsilon q}{1-\varepsilon p}.
+\end{equation}
+On a slightly enlarged compact band in \(h>0\), \(p,q\) are smooth.
+For small \(\varepsilon>0\) the angular speed is positive, and
+\(|dh/d\varphi|\le2\varepsilon\|q\|_\infty\) keeps solutions starting
+in the original band inside the enlargement for one turn.
+Differentiating this scalar flow at \(\varepsilon=0\) integrates \(q\)
+along the unperturbed circle. Smooth dependence also holds for the
+initial-energy derivative, so the first return on the positive ray is
+\begin{equation}\label{eq:return}
+ \Pi_\varepsilon(h)-h
+   =2\pi\varepsilon\,[M_\delta(h)+\nu h]+O_{C^1}(\varepsilon^2).
+\end{equation}
+In particular the variation of \(F(H)\) along the perturbed orbit is
+included in the remainder. This is the first-order
+Poincar\'e--Pontryagin expansion, derived here for the regularized
+rational form (cf.\ \cite[\S1]{Gav}).
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:main}]
+Set \(\nu=0\). At each selected simple zero \(h_*\) the displacement
+divided by \(\varepsilon\) extends smoothly to \(\varepsilon=0\).
+The implicit function theorem gives a fixed point with multiplier
+\(1+2\pi\varepsilon M_\delta'(h_*)+O(\varepsilon^2)\), positive
+and different from one. A single sufficiently small \(\varepsilon>0\)
+works in all \(2n^3\) intervals. Each periodic orbit is a positive-radius
+graph over one turn of the angle. It meets the ray once, and uniqueness
+in \eqref{eq:polar} preserves the strict order of the graphs. This proves
+hyperbolicity, distinctness and nesting. For each \(D\) the choices of
+\(\tau,\eta,\delta,\varepsilon\), in that order, may all be made dyadic.
+\end{proof}
+
+\section{A finite example in degree 59}
+
+At \(D=59\) the uniform bound in Theorem~\ref{th:main} is \(54\).
+Here \(d=36\), and \eqref{eq:phase} gives
+\(18.90<36\theta(9)/\pi<18.91\) and \(25.84<36\theta(6)/\pi<25.85\).
+The seven intervening half-integers give seven simple limiting zeros per
+window, hence at least \(63\) cycles for successively small parameters
+with \(\nu=0\). At the following parameter values we can also certify
+sign changes across the gaps.
+
+\begin{proposition}\label{prop:finite}
+Take \(n=3,\ d=36,\ \tau=10^{-8},\ \eta=10^{-32},\ \delta=10^{-800}\)
+in \eqref{eq:pencil}, \eqref{eq:fold} and \eqref{eq:field}. There exists a real
+\(\nu\) with \(|\nu|<10^{-1000}\) such that, for every sufficiently small
+\(\varepsilon>0\), the degree-\(59\) field has at least \(69\) nested
+hyperbolic limit cycles.
+\end{proposition}
+
+\begin{proof}
+In increasing order let
+\[
+ (s_0,\ldots,s_7)=(6,25/4,13/2,27/4,7,15/2,8,9).
+\]
+At each input \(t=4^{3-j}s_i\), \(1\le j\le3\), the three energies
+in the band satisfying \(F(h)=t\) obey the strict bounds
+\begin{equation}\label{eq:finite}
+ (-1)^i M_\delta(h)-2\cdot10^{-1000}>10^{-7}r_j^{36}.
+\end{equation}
+The rational certificate isolates all six roots of \(P(1+w,t)\) in
+rectangles of width and height at most \(10^{-42}\). For \(\zeta=1+w\),
+the identity \(|\zeta|^2-1=2\Re w+|w|^2\) gives a positive lower
+bound \(g_\zeta\) for \(\bigl|\,|\zeta|^2-h\,\bigr|\) throughout the band.
+It places \(2,3,3\) roots inside for \(j=1,2,3\), respectively.
+All six roots satisfy \(|\zeta|<2\), so the reverse triangle inequality
+gives \(|P|\ge\mu=|1-t|\prod_\zeta(g_\zeta/4)\) on the sampled circles.
+For each interior box of midpoint \(b\) and enclosing radius \(\rho\),
+\(\Re b^{36}\) approximates \(\Re w^{36}\) with error at most
+\(36\rho(|\Re b|+|\Im b|+\rho)^{35}\). Summing encloses \eqref{eq:trace}.
+Regularization changes the integral by at most
+\[
+ 2\cdot3^{36}\cdot6|1-t|\,4^5\,\delta^2/\mu^3 ,
+\]
+since \(\sqrt h<2,\ |U|<3^{36}\) and \(|P_z|\le6|1-t|4^5\).
+Subtracting this bound and \(2\cdot10^{-1000}\) from the signed lower
+endpoint gives \eqref{eq:finite} at all 24 inputs. A separate calculation
+encloses the regularized integral directly by residues at all 72 energies.
+
+In increasing \(t\), the signs alternate from \(+\) to \(-\) in each
+window. They are also opposite at \(9,24\) and at \(36,96\).
+Thus all 24 samples alternate on each monotone branch, in either
+radial order. Of the \(3(24-1)=69\) disjoint open brackets, \(63\) lie
+within windows and six cross the gaps. Positivity of \(\delta\)
+makes \(J(h)=M_\delta(h)/h\) real analytic through the gaps and on a
+neighborhood of the closed band. Since \(J\) changes sign, its derivative
+has only finitely many zeros on the band. Choose \(|\nu|<10^{-1000}\)
+with \(-\nu\) outside the corresponding critical values of \(J\). Since \(h<2\),
+\eqref{eq:finite} preserves every endpoint sign for \(M_\delta+\nu h\).
+Each bracket contains a zero, with derivative \(hJ'(h)\ne0\).
+With this bias, \eqref{eq:return} gives the \(69\) hyperbolic cycles for
+all sufficiently small \(\varepsilon>0\).
+\end{proof}
+
+Within the same degree-\(59\) budget, the regular-oval constructions of
+Ilyashenko and of De Maesschalck and Torregrosa give nests of at least
+\(1769\) and \(1682\) cycles, respectively. Otrokov's focus construction
+gives at least \(1875\). The cubic estimate concerns growth with \(D\).
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
