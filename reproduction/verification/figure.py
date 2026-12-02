@@ -73,6 +73,13 @@ def render():
         require(u.real < 0 < u.imag, "upper-left branch")
         require(abs((s-1)*u*u + (10-s)*u + s-4) < 5e-14, "quadratic residual")
     parts.append(plotted_path((u.real, u.imag) for u in upper))
+    # Follow the computed branch between the third and fourth nodal rays.
+    arc = upper[41:57]
+    require(crossings[2] < 6+3*41/96 < 6+3*56/96 < crossings[3], "arrow between rays")
+    require(all(a.real < b.real and a.imag < b.imag for a,b in zip(arc,arc[1:])),
+            "arrow follows increasing s")
+    coords = " ".join(point(u.real, u.imag) for u in arc)
+    parts.append(r"\draw[->,>=stealth,line width=.85pt] plot coordinates {" + coords + "};")
     for root, label, anchor in ((upper[0], 6, "east"), (upper[-1], 9, "south east")):
         p = point(root.real, root.imag)
         parts.append(r"\draw[fill=white] " + p + r" circle[radius=1.7pt];")
@@ -84,12 +91,13 @@ def render():
         parts.append(r"\fill " + point(u.real, u.imag) + r" circle[radius=1.45pt];")
     parts.append(r"""\end{scope}
 \begin{scope}[shift={(2.0cm,1.36cm)},x=1.46cm,y=.90cm]
-  \draw[axis] (-.06,0) -- (3.25,0) node[right] {$s$};
+  \draw[axis] (-.06,-1.20) -- (3.25,-1.20) node[right] {$s$};
   \draw[axis] (0,-1.22) -- (0,1.25);
+  \draw[black!65,line width=.35pt] (0,0) -- (3.03,0);
   \node at (1.55,1.39) {$\cos(24\theta(s))$};
   \foreach \y in {-1,1} \draw (0,\y) -- (-.04,\y) node[left,inner sep=2pt] {$\y$};
-  \node[below left,inner sep=1.5pt] at (0,0) {$6$};
-  \draw (3,-.04) -- (3,.04) node[above,inner sep=2pt] {$9$};""")
+  \foreach \x/\lab in {0/6,1/7,2/8,3/9}
+    \draw (\x,-1.16) -- (\x,-1.24) node[below,inner sep=1.5pt] {$\lab$};""")
     response = []
     for i in range(361):
         s = 6+i/120

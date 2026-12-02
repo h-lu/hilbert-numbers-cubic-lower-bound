@@ -2,9 +2,24 @@
   "title": "Reproducibility materials for A Cubic Lower Bound for Hilbert Numbers via Nested Limit Cycles",
   "description": "<p>Source code, numerical certificates, figure and manuscript sources for the cubic lower bound for Hilbert numbers of planar polynomial vector fields. The checks reproduce the 69 sign brackets of the degree-59 example; they are not integrations of 69 orbits. The <a href=\"https://doi.org/10.5281/zenodo.24733012\">preprint</a> is deposited separately.</p>",
   "creators": [
-    {"name": "Lu, Haibo", "affiliation": "Shanghai Institute of Technology"},
-    {"name": "Ni, Mingkang", "affiliation": "East China Normal University"},
-    {"name": "Wu, Limeng", "affiliation": "Hebei Normal University of Science and Technology"}
+    {
+      "name": "Lu, Haibo",
+      "affiliation": "Shanghai Institute of Technology"
+    },
+    {
+      "name": "Ni, Mingkang",
+      "affiliation": "East China Normal University"
+    },
+    {
+      "name": "Wu, Limeng",
+      "affiliation": "Hebei Normal University of Science and Technology"
+    }
   ],
-  "keywords": ["Hilbert numbers", "Hilbert's sixteenth problem", "nested limit cycles", "planar polynomial vector fields", "reproducibility"]
+  "keywords": [
+    "Hilbert numbers",
+    "Hilbert's sixteenth problem",
+    "nested limit cycles",
+    "planar polynomial vector fields",
+    "reproducibility"
+  ]
 }

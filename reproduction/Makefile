@@ -7,11 +7,12 @@ TEXBUILD := build/tex
 TEXFLAGS := -interaction=nonstopmode -file-line-error -halt-on-error -output-directory=$(TEXBUILD)
 ARCHIVE := cubic-nest-source.zip
 SOURCES := Makefile README.md bundle.py paper.tex phase-figure.tex references.bib \
+           verification/certificate.py verification/disks.tsv \
            verification/figure.py verification/positive_delta.py verification/rational.py \
            verification/requirements.txt
 
 .DELETE_ON_ERROR:
-.PHONY: all check figure bundle clean
+.PHONY: all check certificate figure bundle clean
 
 all: paper.pdf
 
@@ -23,7 +24,10 @@ paper.pdf: paper.tex references.bib phase-figure.tex Makefile
 	pdflatex $(TEXFLAGS) paper.tex > $(TEXBUILD)/pass3.stdout
 	cp $(TEXBUILD)/paper.pdf $@
 
-check: phase-figure.tex
+certificate: verification/certificate.py verification/disks.tsv
+	$(PYTHON) -I -S -B -O verification/certificate.py --regenerate
+
+check: phase-figure.tex certificate
 	$(PYTHON) -B -O verification/rational.py
 	$(PYTHON) -B -O verification/positive_delta.py
 	$(PYTHON) -B -O verification/figure.py

@@ -1,11 +1,15 @@
-python3 -B -O verification/rational.py
+j=1: 2 roots inside; floor(10^12 min margin) = 121726
+j=2: 3 roots inside; floor(10^12 min margin) = 121725
+j=3: 3 roots inside; floor(10^12 min margin) = 121724
+144 disjoint-per-pencil root disks; 72 energies; 63 + 6 = 69 open brackets
+Newton centers reproduced byte for byte
+degree 59 historical counts: 464 1682 1769 1875 3479
+uniform strict integer comparisons at D>=2059 and D>=4039 verified
 local limits, phase derivative, seven simple limiting zeros at d=36, polar equations and nine exact field degrees verified
 degree 59: 24 full pencil root isolations, 72 radial samples, 63 within-window + 6 between-window = 69 brackets
 each signed integral divided by r_j^36 exceeds 10^-7 after smoothing and any allowed bias
-python3 -B -O verification/positive_delta.py
 group 1: 24 positive-delta integrals, signed margin > 10^-7 r_j^36
 group 2: 24 positive-delta integrals, signed margin > 10^-7 r_j^36
 group 3: 24 positive-delta integrals, signed margin > 10^-7 r_j^36
 72 positive-delta energies, 23 disjoint open brackets per branch, 69 in all
-python3 -B -O verification/figure.py
 figure: four simple crossings, both plotted curves and all marked rays checked

@@ -14,6 +14,10 @@ def require(condition, message):
         raise ArithmeticError(message)
 
 
+def energy_residual(v, t):
+    return 155*(4*v**3 - 3*v) + 165 - 2*t
+
+
 def circle_integral(w, p, h_offset, delta_squared):
     reflected = sum((p[k]*(h_offset-w)**k*(1+w)**(6-k) for k in range(7)),
                     acb_poly([]))
@@ -28,6 +32,9 @@ def circle_integral(w, p, h_offset, delta_squared):
                 "overlapping isolated poles")
         slope = derivative(root)
         require(not slope.contains(0), "pole simplicity")
+        # At a zero of K away from -1 the identity for K forces p^sharp != 0.
+        require(not (1+root).contains(0) and not root.contains(0)
+                and not dp(root).contains(0), "numerator at a denominator root")
         x, y = root.real, root.imag
         gap = 2*x + x*x + y*y - h_offset
         require(gap < 0 or gap > 0, "pole enclosure touches the circle")
@@ -63,6 +70,11 @@ def main():
             pencil = a - arb(t)*b
             for branch in range(3):
                 v = ((angle + 2*branch*arb.pi())/3).cos()
+                # Exact dyadic endpoints bracket a root, even when interval
+                # evaluation of the polynomial itself would be inconclusive.
+                mid, rad = v.mid().fmpq(), v.rad().fmpq()
+                require(energy_residual(mid-rad, t)*energy_residual(mid+rad, t) < 0,
+                        "energy endpoints must straddle a Chebyshev root")
                 integral = circle_integral(w, pencil, eta*v, delta_squared)
                 require((-1)**index * integral - 2*bias_cap > arb("1e-7") * radius**36,
                         f"regularized integral at group {j}, sample {index}, branch {branch}")

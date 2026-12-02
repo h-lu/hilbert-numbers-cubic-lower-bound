@@ -2,6 +2,8 @@
 
 **Haibo Lu, Mingkang Ni, and Limeng Wu** · Preprint, 2 December 2026
 
+**Version 1.1.0** · Revised context, literature comparisons, and reproducibility notes.
+
 [Read the paper (PDF)](paper.pdf) · [Reproduction code and TeX source](reproduction/) · [Recorded verification output](verification-results/make-check.txt)
 
 This paper concerns the **Hilbert numbers** of **real planar polynomial vector fields** in the second part of **Hilbert's sixteenth problem**. It gives a cubic lower bound using **nested hyperbolic limit cycles** bifurcating simultaneously from one regular period annulus.

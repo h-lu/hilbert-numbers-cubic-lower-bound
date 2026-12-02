@@ -76,6 +76,7 @@ def field_degree(n, extra):
     upper = 10*4**(n - 1)
     t = Poly((upper + 5)/Rational(2) + (upper - 5)/Rational(2)
              * chebyshevt(n, 5*(x**2 - 1)), x)
+    require(t.LC() == (upper-5)*Rational(2)**(n-2)*5**n, "Chebyshev leading coefficient")
     p = a - t*b
     v = a.diff() - t*b.diff()
     clock = p**2 + Poly(1, x)
@@ -194,8 +195,30 @@ def finite_field():
           "after smoothing and any allowed bias")
 
 
+def degree_comparisons():
+    D = 59
+    counts = ((D+1)*(D+3)//8-1, (D-1)**2//2, (D+2)*(D-1)//2,
+              (D*D+5*D-26)//2, D*D-2)
+    require(counts == (464, 1682, 1769, 1875, 3479), "degree-59 historical counts")
+    # Bound each degree block at its upper endpoint. Positive coefficients
+    # after a shift prove the inequalities for every larger block.
+    n = 103+x
+    top = 20*n+18
+    require(all(c > 0 for c in Poly(4*n**3 - (top**2+5*top-14), x).all_coeffs()),
+            "integer comparison with the first four bounds for D>=2059")
+    n = 202+x
+    top = 20*n+18
+    require(all(c > 0 for c in Poly(2*n**3 - top**2 + 2, x).all_coeffs()),
+            "integer comparison with the logarithmic-center bound for D>=4039")
+    require(2*((2058+1)//20)**3 <= (2058**2+5*2058-14)//2, "last even Otrokov exception")
+    require(2*((4038+1)//20)**3 <= 4038**2-2, "last logarithmic-center exception")
+    print("degree 59 historical counts:", *counts)
+    print("uniform strict integer comparisons at D>=2059 and D>=4039 verified")
+
+
 if __name__ == "__main__":
     local_quadratic()
+    degree_comparisons()
     limiting_phase_36()
     rescaled_products()
     polar_equations()
